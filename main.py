@@ -7,18 +7,7 @@ Entry point. Run this file to start the bot.
 
 Usage:
     python main.py              # live trading
-    python main.py --dry-run    # signal detection only, no orders placed
-
-Architecture per cycle (every LOOP.cycle_seconds):
-    1. Health-check MT5 connection
-    2. Fetch latest OHLCV bars + indicators
-    3. Detect Order Blocks (full scan, no lookahead)
-    4. Evaluate signals on last completed bar
-    5. Risk gates (max open trades, daily loss limit)
-    6. Execute order if signal passes all gates
-    7. Monitor open positions (TP1 → breakeven move)
-    8. Log status summary
-    9. Sleep until next cycle
+    python main.py --dry-run    # signal detection only, no orders place
 """
 
 import sys
